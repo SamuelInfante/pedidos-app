@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>CFT Sabores · Pedidos a domicilio</title>
+<meta name="description" content="Pide en línea los productos elaborados por los alumnos del Centro de Capacitación Técnica." />
+<meta name="theme-color" content="#23201D" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div id="app" class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🍳</span>
+      <div class="brand-text">
+        <span class="brand-name">CFT Sabores</span>
+        <span class="brand-tag">Pedidos del centro de capacitación</span>
+      </div>
+    </div>
+    <button id="btn-perfil" class="btn-icon" aria-label="Mi cuenta"><span id="header-inicial">👤</span></button>
+  </header>
+
+  <main id="vista" class="vista" tabindex="-1">
+    <div class="vacio"><span class="vacio-emoji">⏳</span><p>Iniciando…</p></div>
+  </main>
+
+  <nav class="tab-bar" aria-label="Navegación principal">
+    <button class="tab-btn is-active" data-vista="catalogo"><span class="tab-icon" aria-hidden="true">📋</span><span>Catálogo</span></button>
+    <button class="tab-btn" data-vista="carrito"><span class="tab-icon" aria-hidden="true">🧺</span><span>Carrito</span><span id="carrito-badge" class="tab-badge" hidden>0</span></button>
+    <button class="tab-btn" data-vista="pedidos"><span class="tab-icon" aria-hidden="true">🎫</span><span>Mis pedidos</span></button>
+    <button class="tab-btn" id="tab-gestion" data-vista="gestion" hidden><span class="tab-icon" aria-hidden="true">🛠️</span><span>Gestión</span></button>
+  </nav>
+</div>
+
+<template id="tpl-toast"><div class="toast"></div></template>
+
+<noscript><p style="padding:20px;font-family:sans-serif">Esta aplicación necesita JavaScript activado.</p></noscript>
+
+<!-- Aviso claro si se abrió con doble clic (file://) o si los módulos no llegaron a cargar -->
+<script>
+  (function () {
+    function aviso() {
+      var v = document.getElementById('vista');
+      if (!v || window.__cftIniciado) return;
+      v.innerHTML = '<h1 class="vista-titulo">Abre la app con Live Server</h1>' +
+        '<p class="vista-subtitulo">Esta aplicación no funciona abriendo el archivo con doble clic. ' +
+        'En Visual Studio Code: instala la extensión <b>Live Server</b>, haz clic derecho sobre <b>index.html</b> y elige ' +
+        '<b>Open with Live Server</b>.</p>';
+    }
+    if (location.protocol === 'file:') aviso(); else setTimeout(aviso, 4000);
+  })();
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
